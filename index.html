@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fit4Life — CE9 Strategische Marketingplanning | Hogeschool van Amsterdam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071936;
+      --bg-deep: #040F24;
+      --bg-mid: #0D2954;
+      --panel: linear-gradient(155deg, rgba(21, 55, 104, 0.92) 0%, rgba(10, 30, 62, 0.96) 100%);
+      --panel-solid: #102D5A;
+      --panel-alt: linear-gradient(155deg, rgba(28, 68, 124, 0.88) 0%, rgba(13, 38, 76, 0.95) 100%);
+      --volt: #FFD026;
+      --volt-deep: #F2A900;
+      --volt-dim: rgba(255, 208, 38, 0.16);
+      --white: #FFFFFF;
+      --muted: #B6CBE4;
+      --red: #FF5E6C;
+      --red-dim: rgba(255, 94, 108, 0.15);
+      --amber: #FFA73B;
+      --amber-dim: rgba(255, 167, 59, 0.16);
+      --teal: #38B6FF;
+      --teal-dim: rgba(56, 182, 255, 0.16);
+      --border: rgba(126, 179, 255, 0.22);
+      --shadow: 0 14px 34px rgba(2, 10, 26, 0.56), 0 4px 12px rgba(2, 10, 26, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --shadow-lift: 0 22px 46px rgba(2, 10, 26, 0.72), 0 6px 18px rgba(56, 182, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --shadow-volt: 0 18px 42px rgba(255, 208, 38, 0.18), 0 12px 30px rgba(2, 10, 26, 0.65), inset 0 1px 0 rgba(255, 230, 128, 0.22);
+      --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #030B1A;
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Viewport wrapper that centers and scales the strict 16:9 (1280x720) stage */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #102B57 0%, #040E21 70%, #020814 100%);
+      overflow: hidden;
+    }
+
+    .stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      min-width: 1280px;
+      min-height: 720px;
+      max-width: 1280px;
+      max-height: 720px;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(ellipse at 14% 10%, rgba(28, 82, 158, 0.62) 0%, transparent 52%), radial-gradient(ellipse at 88% 86%, rgba(255, 208, 38, 0.11) 0%, transparent 48%), linear-gradient(145deg, #0E2B57 0%, #071936 52%, #040F24 100%);
+      overflow: hidden;
+      border: 1px solid rgba(126, 179, 255, 0.24);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Subtle top progress bar */
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(168, 180, 194, 0.14);
+      z-index: 40;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8.333%;
+      background: var(--volt);
+      background: linear-gradient(90deg, var(--teal) 0%, var(--volt) 100%);
+      box-shadow: 0 0 14px rgba(255, 208, 38, 0.72);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Speed stripes in top-right corner */
+    .speed-stripes {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .speed-stripes span {
+      position: absolute;
+      top: -60px;
+      height: 280px;
+      background: var(--volt);
+      transform: skewX(-24deg);
+      transform-origin: top right;
+    }
+
+    .speed-stripes span:nth-child(1) { right: 42px; width: 14px; opacity: 0.16; }
+    .speed-stripes span:nth-child(2) { right: 72px; width: 8px; opacity: 0.14; background: var(--teal); }
+    .speed-stripes span:nth-child(3) { right: 96px; width: 4px; opacity: 0.08; }
+
+    /* Hero speed stripes on Slide 1 */
+    .slide-hero .hero-stripes {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 560px;
+      height: 720px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .slide-hero .hero-stripes span {
+      position: absolute;
+      top: -80px;
+      height: 900px;
+      background: linear-gradient(180deg, rgba(255, 208, 38, 0.34) 0%, rgba(242, 169, 0, 0.08) 65%, rgba(56, 182, 255, 0.02) 100%);
+      transform: skewX(-22deg);
+    }
+
+    .slide-hero .hero-stripes span:nth-child(1) { right: 64px; width: 46px; }
+    .slide-hero .hero-stripes span:nth-child(2) { right: 132px; width: 22px; opacity: 0.72; }
+    .slide-hero .hero-stripes span:nth-child(3) { right: 176px; width: 10px; opacity: 0.45; }
+
+    /* Slide container */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 44px 16px 44px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 5;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Bottom thin volt line across full width */
+    .bottom-volt-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--volt) 55%, var(--volt-deep) 100%);
+      z-index: 35;
+    }
+
+    /* Header: kicker + slide title */
+    .slide-header {
+      position: relative;
+      z-index: 4;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: linear-gradient(95deg, #FFD740 0%, #F2A900 100%);
+      color: #061733;
+      box-shadow: 0 4px 14px rgba(255, 208, 38, 0.24);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 16px 3px 13px;
+      margin-bottom: 7px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* Main content area */
+    .slide-body {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--volt);
+    }
+
+    .card-alt {
+      background: var(--panel-alt);
+    }
+
+    .card-volt {
+      background: linear-gradient(155deg, rgba(255, 208, 38, 0.13) 0%, rgba(20, 52, 98, 0.94) 38%, rgba(9, 28, 58, 0.97) 100%);
+      border: 2px solid var(--volt);
+      box-shadow: var(--shadow-volt);
+    }
+
+    .card-volt:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(255, 208, 38, 0.24), 0 14px 34px rgba(2, 10, 26, 0.72), inset 0 1px 0 rgba(255, 230, 128, 0.3);
+    }
+
+    .card-red {
+      background: linear-gradient(155deg, rgba(255, 94, 108, 0.11) 0%, rgba(19, 46, 86, 0.92) 40%, rgba(9, 26, 54, 0.97) 100%);
+      border: 1.5px solid rgba(255, 107, 107, 0.72);
+    }
+
+    .card-red:hover {
+      border-color: var(--volt);
+    }
+
+    /* Static chart panels (do not lift so inner bars/dots hover cleanly) */
+    .chart-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Typography helpers */
+    .card-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .body-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #E7EEF5;
+    }
+
+    .muted-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-volt { background: var(--volt); color: var(--bg); }
+    .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255, 107, 107, 0.45); }
+    .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255, 190, 80, 0.45); }
+    .badge-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(64, 224, 208, 0.45); }
+    .badge-neutral { background: rgba(168, 180, 194, 0.14); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Conclusion bar */
+    .conclusion-bar {
+      position: relative;
+      z-index: 4;
+      margin-top: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(95deg, #FFD740 0%, #F5B400 100%);
+      color: #061733;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 10px 28px rgba(255, 208, 38, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .conclusion-bar strong {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      font-size: 16px;
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    .slide-footer {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(168, 180, 194, 0.12);
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .presenter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #D2DCE6;
+    }
+
+    .presenter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--volt);
+      display: inline-block;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    /* Subtle nav controls */
+    .nav-controls {
+      position: absolute;
+      bottom: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: rgba(13, 38, 76, 0.88);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: linear-gradient(95deg, #FFD740 0%, #F2A900 100%);
+      color: #061733;
+      box-shadow: 0 4px 14px rgba(255, 208, 38, 0.24);
+      border-color: var(--volt);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    /* Staggered reveal animation (subtle fade + short rise, no rotation, no blur) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .d1 { transition-delay: 0.08s; }
+    .slide.active .d2 { transition-delay: 0.18s; }
+    .slide.active .d3 { transition-delay: 0.28s; }
+    .slide.active .d4 { transition-delay: 0.38s; }
+    .slide.active .d5 { transition-delay: 0.48s; }
+    .slide.active .d6 { transition-delay: 0.58s; }
+    .slide.active .d7 { transition-delay: 0.68s; }
+
+    /* Bar grow animations */
+    .bar-fill-h {
+      width: 0 !important;
+      transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .slide.active .bar-fill-h {
+      width: var(--target-w) !important;
+    }
+
+    .bar-fill-v {
+      height: 0 !important;
+      transition: height 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .slide.active .bar-fill-v {
+      height: var(--target-h) !important;
+    }
+
+    /* Interactive bar hover */
+    .interactive-bar {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .interactive-bar:hover .bar-fill-h {
+      filter: brightness(1.16);
+      transform: scaleY(1.14);
+    }
+
+    .interactive-bar:hover .bar-fill-v {
+      filter: brightness(1.16);
+      transform: scaleX(1.08);
+    }
+
+    .bar-val-pill {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--white);
+      pointer-events: none;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .interactive-bar:hover .bar-val-pill {
+      transform: translateY(-50%) scale(1.08);
+      color: var(--volt);
+    }
+
+    /* Floating tooltip for SVG & chart elements */
+    .chart-tooltip {
+      position: absolute;
+      z-index: 60;
+      background: linear-gradient(160deg, #0D2954 0%, #05132B 100%);
+      border: 1.5px solid var(--volt);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--white);
+      font-size: 12.5px;
+      line-height: 1.38;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      max-width: 260px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chart-tooltip .tt-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      color: var(--volt);
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    /* ================= SLIDE 1: HERO ================= */
+    .hero-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 22px;
+      padding-bottom: 8px;
+    }
+
+    .hero-main {
+      max-width: 920px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 106px;
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .accent {
+      color: var(--volt);
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      line-height: 1.48;
+      color: #E4ECF4;
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--volt);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .member-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--volt);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .member-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .member-id {
+      font-size: 13.5px;
+      color: var(--volt);
+      font-weight: 600;
+    }
+
+    /* ================= SLIDE 2: AGENDA ================= */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      flex: 1;
+      align-content: stretch;
+    }
+
+    .agenda-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 26px;
+    }
+
+    .agenda-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .agenda-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 0.9;
+      color: var(--volt);
+      opacity: 0.9;
+    }
+
+    .agenda-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 30px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .agenda-desc {
+      font-size: 16px;
+      line-height: 1.48;
+      color: #E5EDF5;
+    }
+
+    .agenda-meta {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(168, 180, 194, 0.14);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ================= SLIDE 3: INLEIDING TIMELINE ================= */
+    .intro-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 22px;
+    }
+
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 26px;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 36px;
+      left: 36px;
+      right: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--volt) 0%, var(--teal) 60%, var(--red) 100%);
+      border-radius: 3px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+
+    .slide.active .timeline-line {
+      transform: scaleX(1);
+    }
+
+    .tl-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tl-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 4px solid var(--volt);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 5px rgba(255, 208, 38, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .tl-item.tl-warn .tl-dot {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.18);
+    }
+
+    .tl-item:hover .tl-dot {
+      transform: scale(1.22);
+    }
+
+    .tl-year {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--volt);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .tl-item.tl-warn .tl-year {
+      color: var(--red);
+    }
+
+    .tl-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: #E6EDF5;
+      width: 100%;
+      flex: 1;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tl-item:hover .tl-card {
+      transform: translateY(-3px);
+      border-color: var(--volt);
+    }
+
+    /* ================= SLIDE 4: TREACY & WIERSEMA ================= */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      flex: 1;
+    }
+
+    .tw-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 22px;
+    }
+
+    .tw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tw-bars {
+      background: rgba(5, 18, 40, 0.62);
+      border: 1px solid rgba(168, 180, 194, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .score-track {
+      position: relative;
+      height: 14px;
+      background: rgba(168, 180, 194, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-bar {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .tw-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* ================= SLIDE 5: STRATEGISCHE GROEPEN ================= */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .matrix-svg-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+    }
+
+    .matrix-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 448px;
+      overflow: visible;
+    }
+
+    /* SVG group circle animations */
+    .sg-node {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      cursor: pointer;
+    }
+
+    .slide.active .sg-node {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .sg-1 { transition-delay: 0.12s; }
+    .slide.active .sg-2 { transition-delay: 0.24s; }
+    .slide.active .sg-3 { transition-delay: 0.36s; }
+    .slide.active .sg-4 { transition-delay: 0.48s; }
+    .slide.active .sg-5 { transition-delay: 0.60s; }
+    .slide.active .sg-6 { transition-delay: 0.72s; }
+
+    .sg-circle {
+      transition: transform 0.2s ease, filter 0.2s ease, fill-opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .sg-node:hover .sg-circle {
+      transform: scale(1.13);
+      filter: brightness(1.2);
+      fill-opacity: 0.42;
+    }
+
+    .arrow-path {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.82s;
+    }
+
+    .slide.active .arrow-path {
+      stroke-dashoffset: 0;
+    }
+
+    .arrow-head {
+      opacity: 0;
+      transition: opacity 0.25s ease 1.55s;
+    }
+
+    .slide.active .arrow-head {
+      opacity: 1;
+    }
+
+    .matrix-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .matrix-note-card {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .matrix-note-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: var(--volt);
+      margin-bottom: 5px;
+    }
+
+    /* ================= SLIDE 6: FINANCIËLE ANALYSE ================= */
+    .finance-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .fin-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 18px;
+    }
+
+    .fin-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .pnl-group {
+      margin-bottom: 10px;
+    }
+
+    .pnl-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pnl-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pnl-bar-row {
+      display: grid;
+      grid-template-columns: 58px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .pnl-track {
+      height: 11px;
+      background: rgba(168, 180, 194, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pnl-bar {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .pnl-val {
+      font-weight: 700;
+      color: var(--white);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+
+    .pnl-bar-row:hover .pnl-val {
+      color: var(--volt);
+      transform: scale(1.08);
+    }
+
+    /* Ratio rows with norm line */
+    .ratio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ratio-item {
+      background: rgba(5, 18, 40, 0.56);
+      border: 1px solid rgba(168, 180, 194, 0.1);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .ratio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .ratio-track-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .norm-marker {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      border-left: 2px dashed var(--teal);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .norm-label {
+      position: absolute;
+      top: -16px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    /* ================= SLIDE 7: SWOT ================= */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+
+    .swot-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 22px;
+    }
+
+    .swot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .swot-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 21px;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    /* ================= SLIDE 8: SAF ================= */
+    .saf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+
+    /* ================= SLIDE 9: SCENARIO'S ================= */
+    .scen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .scen-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 18px;
+    }
+
+    .scen-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 10px 0;
+    }
+
+    .metric-pill {
+      background: rgba(5, 18, 40, 0.62);
+      border: 1px solid rgba(168, 180, 194, 0.12);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .metric-k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .metric-v {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Zero-line result bar visualization */
+    .zero-chart {
+      position: relative;
+      height: 104px;
+      background: rgba(5, 18, 40, 0.62);
+      border: 1px solid rgba(168, 180, 194, 0.12);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zero-axis {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 42%;
+      height: 1.5px;
+      background: rgba(168, 180, 194, 0.45);
+    }
+
+    .zero-tag {
+      position: absolute;
+      left: 14px;
+      top: calc(42% - 16px);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .res-bar-col {
+      position: relative;
+      width: 110px;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .res-bar-pos {
+      position: absolute;
+      bottom: 58%;
+      left: 18px;
+      right: 18px;
+      background: var(--volt);
+      border-radius: 8px 8px 2px 2px;
+    }
+
+    .res-bar-neg {
+      position: absolute;
+      top: 42%;
+      left: 18px;
+      right: 18px;
+      background: var(--red);
+      border-radius: 2px 2px 8px 8px;
+    }
+
+    .res-bar-label {
+      position: absolute;
+      right: 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 23px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .answer-block {
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* ================= SLIDE 10: COLLANGE ================= */
+    .collange-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 18px;
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.38;
+      color: #E8EFF6;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+    }
+
+    .one-brand-strip {
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid var(--teal);
+    }
+
+    /* ================= SLIDE 11: AFSLUITING ================= */
+    .closing-hero {
+      padding: 26px 32px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .closing-quote {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--white);
+    }
+
+    .closing-quote .hl {
+      color: var(--volt);
+    }
+
+    .thread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .thread-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .thread-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+      text-transform: uppercase;
+    }
+
+    .thanks-banner {
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--volt);
+      padding: 10px 0 4px 0;
+    }
+
+    /* ================= SLIDE 12: BRONNEN ================= */
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .source-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--volt);
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: #EAF0F7;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .source-item:hover {
+      transform: translateX(6px);
+      border-color: var(--volt);
+    }
+
+    .source-note {
+      margin-top: 14px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <main class="stage" id="stage" aria-label="Fit4Life Presentatie">
+      <!-- Top progress bar -->
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Shared floating tooltip -->
+      <div class="chart-tooltip" id="tooltip" role="tooltip"></div>
+
+      <!-- ================= SLIDE 1: TITELSLIDE ================= -->
+      <section class="slide slide-hero active" data-slide="1">
+        <div class="hero-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero-layout">
+          <div class="hero-main">
+            <div class="kicker reveal d1">CE9 STRATEGISCHE MARKETINGPLANNING · BLOK 2, WEEK 5</div>
+            <h1 class="hero-title reveal d2">FIT<span class="accent">4</span>LIFE</h1>
+            <p class="hero-subtitle reveal d3">
+              Van verenigingssfeer naar health- en wellnessclub: waardestrategie, strategische groepen, financiële benchmark, SWOT, strategische opties en rebranding.
+            </p>
+            <div class="hero-meta reveal d4">
+              CE9 Strategische Marketingplanning · Blok 2, week 5 · Hogeschool van Amsterdam · Klas CE4G1
+            </div>
+          </div>
+
+          <div class="team-grid">
+            <div class="member-card reveal d3">
+              <div class="member-name">Charlotte van den Kerkhoff</div>
+              <div class="member-id">500958097</div>
+            </div>
+            <div class="member-card reveal d4">
+              <div class="member-name">Aaron Sealey</div>
+              <div class="member-id">500833704</div>
+            </div>
+            <div class="member-card reveal d5">
+              <div class="member-name">Amarins de Witte</div>
+              <div class="member-id">500936097</div>
+            </div>
+            <div class="member-card reveal d6">
+              <div class="member-name">Chike Eze</div>
+              <div class="member-id">studentnummer volgt</div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 1 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 2: AGENDA EN VERDELING ================= -->
+      <section class="slide" data-slide="2">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">AGENDA EN VERDELING</div>
+          <h2 class="slide-title">OPBOUW VAN DE PRESENTATIE IN VIER BLOKKEN</h2>
+        </header>
+        <div class="slide-body">
+          <div class="agenda-grid">
+            <article class="card agenda-card reveal d1">
+              <div>
+                <div class="agenda-top">
+                  <span class="agenda-num">01</span>
+                  <span class="badge badge-neutral">Vraag 1 en 2</span>
+                </div>
+                <h3 class="agenda-title">Positie</h3>
+                <p class="agenda-desc">Wij analyseren de huidige en gewenste waardestrategie volgens Treacy en Wiersema en brengen daarna de strategische groepen in de fitnessmarkt in kaart.</p>
+              </div>
+              <div class="agenda-meta">Presentatoren: Charlotte van den Kerkhoff en Aaron Sealey.</div>
+            </article>
+
+            <article class="card agenda-card reveal d2">
+              <div>
+                <div class="agenda-top">
+                  <span class="agenda-num">02</span>
+                  <span class="badge badge-neutral">Vraag 3 en 4</span>
+                </div>
+                <h3 class="agenda-title">Cijfers en diagnose</h3>
+                <p class="agenda-desc">Wij vergelijken de financiële kengetallen van Fit4Life met de branchebenchmark en vertalen de SWOT-confrontatie naar het centrale probleem.</p>
+              </div>
+              <div class="agenda-meta">Presentatoren: Aaron Sealey en Amarins de Witte.</div>
+            </article>
+
+            <article class="card card-volt agenda-card reveal d3">
+              <div>
+                <div class="agenda-top">
+                  <span class="agenda-num">03</span>
+                  <span class="badge badge-volt">Vraag 5 · 12 punten</span>
+                </div>
+                <h3 class="agenda-title">De keuze</h3>
+                <p class="agenda-desc">Wij beoordelen de drie strategische opties met het SAF-raamwerk van Johnson en Scholes en rekenen drie scenario's voor 2018 door voor een onderbouwde keuze.</p>
+              </div>
+              <div class="agenda-meta">Presentator: Chike Eze (twee slides).</div>
+            </article>
+
+            <article class="card agenda-card reveal d4">
+              <div>
+                <div class="agenda-top">
+                  <span class="agenda-num">04</span>
+                  <span class="badge badge-teal">Vraag 6 · 9 punten</span>
+                </div>
+                <h3 class="agenda-title">De naam</h3>
+                <p class="agenda-desc">Wij beoordelen de rebranding van Fit For Free naar SportCity volgens Collange en trekken daaruit een heldere les voor het merkbeleid van Fit4Life.</p>
+              </div>
+              <div class="agenda-meta">Presentator: Amarins de Witte.</div>
+            </article>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 2 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 3: INLEIDING ================= -->
+      <section class="slide" data-slide="3">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">INLEIDING</div>
+          <h2 class="slide-title">DE CASUS FIT4LIFE: GROEIENDE MARKT, KRIMPENDE KETEN</h2>
+        </header>
+        <div class="slide-body">
+          <div class="intro-top-grid">
+            <div class="card reveal d1" style="padding: 15px 18px;">
+              <p class="body-text">Fit4Life telt zeven vestigingen in de Randstad met fitness, judo, jiujitsu, tennis en squash, aangevuld met een zonnebank en een gezellige bar. De dagelijkse leiding is in handen van Kim en Mike Valk, terwijl oprichter Peter als godfather over hun schouder blijft meekijken.</p>
+            </div>
+            <div class="card card-red reveal d2" style="padding: 15px 18px;">
+              <p class="body-text">De Europese fitnessmarkt groeit met ongeveer vier procent per jaar en budgetketens groeien harder dan de rest. Bij Fit4Life daalde het ledenaantal echter sterk en zakte het bedrijfsresultaat van 615.000 euro naar 132.250 euro.</p>
+            </div>
+          </div>
+
+          <div class="chart-panel timeline-box">
+            <div class="timeline-track">
+              <div class="timeline-line"></div>
+
+              <div class="tl-item reveal d2">
+                <div class="tl-dot"></div>
+                <div class="tl-year">1993</div>
+                <div class="tl-card">Peter Valk begint in Haarlem met zijn eigen judoschool onder de naam Harlem Dojo.</div>
+              </div>
+
+              <div class="tl-item reveal d3">
+                <div class="tl-dot"></div>
+                <div class="tl-year">1998</div>
+                <div class="tl-card">Het eerste fitnesscentrum opent in een verbouwde tennishal onder de naam Fit4Life.</div>
+              </div>
+
+              <div class="tl-item reveal d4">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2010</div>
+                <div class="tl-card">Na de overname van twee oude fabriekshallen groeit de keten door naar zeven vestigingen.</div>
+              </div>
+
+              <div class="tl-item reveal d5">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2014</div>
+                <div class="tl-card">Het ledenbestand van Fit4Life telt 21.000 leden aan het einde van het jaar.</div>
+              </div>
+
+              <div class="tl-item tl-warn reveal d6">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2017</div>
+                <div class="tl-card">Het ledenaantal daalt naar 15.500 leden en het bedrijfsresultaat zakt naar 132.250 euro.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d6">
+          <strong>Conclusie:</strong> Wij beantwoorden alle zes de casusvragen met de modellen uit Alsem en de Accountability reader, telkens van theorie naar toepassing naar conclusie, en eindigen met een onderbouwd advies over de strategische richting.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 3 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 4: VRAAG 1 — TREACY & WIERSEMA ================= -->
+      <section class="slide" data-slide="4">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 1 · TREACY &amp; WIERSEMA</div>
+          <h2 class="slide-title">UITBLINKEN IN CUSTOMER INTIMACY, ONDER DE DREMPEL OP DE REST</h2>
+        </header>
+        <div class="slide-body">
+          <div class="three-col">
+            <!-- Operational Excellence -->
+            <article class="card card-red tw-card reveal d1">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading">Operational Excellence</h3>
+                  <span class="badge badge-red">Onvoldoende</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="Operational Excellence — Huidig" data-tt-body="Fit4Life scoort ruim onder de drempel door hoge loonkosten (68,8%) en het ontbreken van CRM.">
+                    <div class="score-row-label"><span>Huidige score</span><span style="color:var(--red);">Onder drempel</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 30%; background: var(--red); transition-delay: 0.2s;"></div>
+                    </div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Operational Excellence — Drempel" data-tt-body="Het marktdrempelniveau vraagt een beheerste kostenbasis en werkende digitale processen.">
+                    <div class="score-row-label"><span>Drempelniveau</span><span style="color:var(--teal);">Minimum markt</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 68%; background: var(--teal); transition-delay: 0.35s;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tw-text-group">
+                  <p class="body-text">De loonkosten bedragen 68,8 procent van de omzet tegenover 40,7 procent in de branche.</p>
+                  <p class="body-text">Er ontbreekt een CRM-systeem en de online interactie met leden scoort negatief in de benchmark.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product Leadership -->
+            <article class="card card-red tw-card reveal d2">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading">Product Leadership</h3>
+                  <span class="badge badge-red">Onvoldoende</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="Product Leadership — Huidig" data-tt-body="De accommodaties zijn sleets, apparatuur is afgeschreven en moderne wellnessvoorzieningen ontbreken.">
+                    <div class="score-row-label"><span>Huidige score</span><span style="color:var(--amber);">Onder drempel</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 36%; background: var(--amber); transition-delay: 0.32s;"></div>
+                    </div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Product Leadership — Drempel" data-tt-body="Concurrenten bieden moderne uitstraling, sauna, massage en yoga als standaard aan.">
+                    <div class="score-row-label"><span>Drempelniveau</span><span style="color:var(--teal);">Minimum markt</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 68%; background: var(--teal); transition-delay: 0.46s;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tw-text-group">
+                  <p class="body-text">De vijf oudste accommodaties doen sleets aan en de apparatuur is vrijwel volledig afgeschreven.</p>
+                  <p class="body-text">Belangrijke voorzieningen zoals sauna, massage en yoga ontbreken volledig in het huidige aanbod.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Customer Intimacy (VOLT) -->
+            <article class="card card-volt tw-card reveal d3">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading" style="color:var(--volt);">Customer Intimacy</h3>
+                  <span class="badge badge-volt">Uitblinkend</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="Customer Intimacy — Huidig" data-tt-body="Hoogste waardering voor trainers, bereikbaarheid, parkeren en clubgevoel, maar zonder systemen.">
+                    <div class="score-row-label"><span>Huidige score</span><span style="color:var(--volt);">Marktleider</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 84%; background: var(--volt); transition-delay: 0.44s;"></div>
+                    </div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Customer Intimacy — Gewenst" data-tt-body="Met CRM en gericht doelgroepenbeleid wordt de sterke klantrelatie ook structureel geborgd.">
+                    <div class="score-row-label"><span>Gewenste score</span><span style="color:var(--white);">Geborgd met data</span></div>
+                    <div class="score-track">
+                      <div class="score-bar bar-fill-h" style="--target-w: 96%; background: linear-gradient(90deg, var(--teal), var(--volt)); transition-delay: 0.58s;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tw-text-group">
+                  <p class="body-text">De kwaliteit van trainers, de bereikbaarheid en de parkeergelegenheid scoren het hoogst in de markt.</p>
+                  <p class="body-text">Het clubgevoel met bar en competities draagt de keten, al rust die sterkte op mensen en niet op systemen.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d5">
+          <strong>Conclusie:</strong> Fit4Life blinkt uit in customer intimacy, maar mist de drempel op de andere twee disciplines, en dat is volgens Treacy en Wiersema geen houdbare positie.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 4 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 5: VRAAG 2 — STRATEGISCHE GROEPEN ================= -->
+      <section class="slide" data-slide="5">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 2 · STRATEGISCHE GROEPEN</div>
+          <h2 class="slide-title">POSITIONERINGSMATRIX: VAN SPORT NAAR HEALTH IN HET MIDDEN</h2>
+        </header>
+        <div class="slide-body">
+          <div class="matrix-layout">
+            <div class="chart-panel matrix-svg-wrap">
+              <svg class="matrix-svg" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Positioneringsmatrix van de fitnessmarkt">
+                <!-- Grid & quadrant background -->
+                <rect x="64" y="34" width="584" height="364" rx="14" fill="rgba(4,16,36,0.62)" stroke="rgba(168,180,194,0.14)" stroke-width="1"/>
+                <!-- Subtle grid lines -->
+                <line x1="210" y1="34" x2="210" y2="398" stroke="rgba(168,180,194,0.08)" stroke-dasharray="4 4"/>
+                <line x1="502" y1="34" x2="502" y2="398" stroke="rgba(168,180,194,0.08)" stroke-dasharray="4 4"/>
+                <line x1="64" y1="125" x2="648" y2="125" stroke="rgba(168,180,194,0.08)" stroke-dasharray="4 4"/>
+                <line x1="64" y1="307" x2="648" y2="307" stroke="rgba(168,180,194,0.08)" stroke-dasharray="4 4"/>
+
+                <!-- Main Axes -->
+                <line x1="356" y1="34" x2="356" y2="398" stroke="#A8B4C2" stroke-width="1.6" stroke-opacity="0.55"/>
+                <line x1="64" y1="216" x2="648" y2="216" stroke="#A8B4C2" stroke-width="1.6" stroke-opacity="0.55"/>
+
+                <!-- Axis Labels -->
+                <text x="356" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">LUXE</text>
+                <text x="356" y="423" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">BASIC</text>
+                <text x="16" y="222" text-anchor="start" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">SPORT</text>
+                <text x="692" y="222" text-anchor="end" fill="#FFD026" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">HEALTH</text>
+
+                <!-- Empty space dashed volt frame (health side of middle) -->
+                <rect x="424" y="172" width="198" height="106" rx="16" fill="rgba(255,208,38,0.11)" stroke="#FFD026" stroke-width="2.2" stroke-dasharray="8 6"/>
+                <text x="523" y="198" text-anchor="middle" fill="#FFD026" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.8">LEGE RUIMTE</text>
+                <text x="523" y="220" text-anchor="middle" fill="#FFF1BA" font-family="Inter, sans-serif" font-weight="600" font-size="12">Begeleid health-concept</text>
+                <text x="523" y="237" text-anchor="middle" fill="#FFF1BA" font-family="Inter, sans-serif" font-weight="600" font-size="12">voor ouderen en gezinnen</text>
+                <text x="523" y="258" text-anchor="middle" fill="#A8B4C2" font-family="Inter, sans-serif" font-weight="500" font-size="11">(Doelpositie Fit4Life)</text>
+
+                <!-- Self-drawing volt arrow from Fit4Life to Empty Space -->
+                <path class="arrow-path" d="M 244 205 Q 332 178 416 212" fill="none" stroke="#FFD026" stroke-width="3.2" stroke-linecap="round"/>
+                <polygon class="arrow-head" points="424,215 408,204 412,220" fill="#FFD026"/>
+
+                <!-- Group 1: First Fitness (bottom-left) -->
+                <g class="sg-node sg-1" data-tt-title="First Fitness · Budgetgroep" data-tt-body="Dominante budgetspeler met 88 vestigingen en een lage prijs aan de sport- en basickant.">
+                  <circle class="sg-circle" cx="152" cy="330" r="46" fill="#FF5E6C" fill-opacity="0.22" stroke="#FF5E6C" stroke-width="2.2"/>
+                  <text x="152" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17">FIRST FITNESS</text>
+                  <text x="152" y="341" text-anchor="middle" fill="#FFD2D2" font-family="Inter, sans-serif" font-size="11">88 vestigingen · laag</text>
+                </g>
+
+                <!-- Group 2: Fit4Life (middle, sport side) -->
+                <g class="sg-node sg-2" data-tt-title="Fit4Life · Ongeprofileerd midden" data-tt-body="Zeven vestigingen met middenprijs en breed sportaanbod, maar zonder scherp profiel.">
+                  <circle class="sg-circle" cx="204" cy="212" r="42" fill="#FFD026" fill-opacity="0.24" stroke="#FFD026" stroke-width="2.8"/>
+                  <text x="204" y="207" text-anchor="middle" fill="#FFD026" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="19">FIT4LIFE</text>
+                  <text x="204" y="224" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11">Midden · breed sport</text>
+                </g>
+
+                <!-- Group 3a: Sport4U (profiled middle) -->
+                <g class="sg-node sg-3" data-tt-title="Sport4U · Geprofileerd midden" data-tt-body="Middenprijs met een herkenbaar profiel gericht op bedrijfsfitness en teambuilding.">
+                  <circle class="sg-circle" cx="322" cy="248" r="32" fill="#38B6FF" fill-opacity="0.2" stroke="#38B6FF" stroke-width="2"/>
+                  <text x="322" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16">SPORT4U</text>
+                </g>
+
+                <!-- Group 3b: HealthTown (profiled middle) -->
+                <g class="sg-node sg-4" data-tt-title="HealthTown · Geprofileerd midden" data-tt-body="Midden-hoge prijs als multifunctioneel centrum met eigen concept voor young urban professionals.">
+                  <circle class="sg-circle" cx="378" cy="148" r="36" fill="#38B6FF" fill-opacity="0.2" stroke="#38B6FF" stroke-width="2"/>
+                  <text x="378" y="152" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16">HEALTHTOWN</text>
+                </g>
+
+                <!-- Group 4a: Dave Boyd (top-right luxe & health) -->
+                <g class="sg-node sg-5" data-tt-title="Dave Boyd · Premiumgroep" data-tt-body="Luxe health club met hoge prijzen, sterke uitstraling, sauna, massage en restaurant.">
+                  <circle class="sg-circle" cx="508" cy="96" r="38" fill="#FFA73B" fill-opacity="0.2" stroke="#FFA73B" stroke-width="2"/>
+                  <text x="508" y="100" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16.5">DAVE BOYD</text>
+                </g>
+
+                <!-- Group 4b: Wellness World (top-right furthest health) -->
+                <g class="sg-node sg-6" data-tt-title="Wellness World · Premiumgroep" data-tt-body="Hoge prijs en het verst richting health en wellness, waar fitness niet de boventoon voert.">
+                  <circle class="sg-circle" cx="592" cy="108" r="40" fill="#FFA73B" fill-opacity="0.2" stroke="#FFA73B" stroke-width="2"/>
+                  <text x="592" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15.5">WELLNESS</text>
+                  <text x="592" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15.5">WORLD</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="matrix-side">
+              <div class="card matrix-note-card reveal d2">
+                <div class="matrix-note-title" style="color:var(--red);">Hoge barrière naar budget</div>
+                <p class="body-text">First Fitness domineert linksonder met 88 vestigingen en lage prijzen, een schaal die Fit4Life met zeven vestigingen niet kan evenaren.</p>
+              </div>
+              <div class="card matrix-note-card reveal d3">
+                <div class="matrix-note-title" style="color:var(--amber);">Hoge barrière naar luxe</div>
+                <p class="body-text">Dave Boyd en Wellness World bezetten rechtsboven het luxe segment met sterke uitstraling en hoge kapitaaleisen.</p>
+              </div>
+              <div class="card card-volt matrix-note-card reveal d4">
+                <div class="matrix-note-title">Kans in het midden aan de healthkant</div>
+                <p class="body-text">De stap naar rechts vraagt aanpassing van aanbod en inrichting en benut de bestaande ligging in het groen, trainers en clubcultuur.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d6">
+          <strong>Conclusie:</strong> Fit4Life zit alleen in het ongeprofileerde midden en de beweging van sport naar health is de enige met een overbrugbare barrière.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Aaron Sealey</span>
+          <span class="slide-counter">Slide 5 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 6: VRAAG 3 — FINANCIËLE ANALYSE ================= -->
+      <section class="slide" data-slide="6">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 3 · ACCOUNTABILITY</div>
+          <h2 class="slide-title">FINANCIËLE ANALYSE EN BENCHMARK: KOSTEN EN BALANS ONDER DRUK</h2>
+        </header>
+        <div class="slide-body">
+          <div class="finance-grid">
+            <!-- Left: P&L Benchmark -->
+            <div class="chart-panel fin-panel reveal d1">
+              <div>
+                <div class="fin-panel-header">
+                  <h3 class="card-heading" style="font-size:19px;">Winst- en verliesrekening (%)</h3>
+                  <div class="legend-row">
+                    <span class="legend-item"><span class="legend-swatch" style="background:#8E9DAD;"></span>2016</span>
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--volt);"></span>2017</span>
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--teal);"></span>Branche</span>
+                  </div>
+                </div>
+
+                <!-- 1. Bedrijfsresultaat -->
+                <div class="pnl-group">
+                  <div class="pnl-label"><span>Bedrijfsresultaat (% omzet)</span><span style="color:var(--red);font-size:12px;">Sterke margedaling</span></div>
+                  <div class="pnl-bars">
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Bedrijfsresultaat 2016" data-tt-body="In 2016 bedroeg het bedrijfsresultaat 12,0 procent van de omzet.">
+                      <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 48%; background:#8E9DAD; transition-delay:0.15s;"></div></div><span class="pnl-val">12,0%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Bedrijfsresultaat 2017" data-tt-body="In 2017 zakte het bedrijfsresultaat naar 2,8 procent van de omzet.">
+                      <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 11.2%; background:var(--red); transition-delay:0.22s;"></div></div><span class="pnl-val" style="color:var(--red);">2,8%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Branchebenchmark" data-tt-body="Het branchegemiddelde voor het bedrijfsresultaat is 10,0 procent van de omzet.">
+                      <span>Branche</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 40%; background:var(--teal); transition-delay:0.29s;"></div></div><span class="pnl-val" style="color:var(--teal);">10,0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Loonkosten (% brutowinst) -->
+                <div class="pnl-group">
+                  <div class="pnl-label"><span>Loonkosten (% brutowinst)</span><span style="color:var(--red);font-size:12px;">Dominante afwijking</span></div>
+                  <div class="pnl-bars">
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Loonkosten 2016" data-tt-body="In 2016 namen de loonkosten 72,8 procent van de brutowinst in beslag.">
+                      <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 72.8%; background:#8E9DAD; transition-delay:0.35s;"></div></div><span class="pnl-val">72,8%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Loonkosten 2017" data-tt-body="In 2017 stegen de loonkosten naar 80,4 procent van de brutowinst.">
+                      <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 80.4%; background:var(--red); transition-delay:0.42s;"></div></div><span class="pnl-val" style="color:var(--red);">80,4%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Branchebenchmark" data-tt-body="In de branche bedragen de loonkosten gemiddeld 43,0 procent van de brutowinst.">
+                      <span>Branche</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 43%; background:var(--teal); transition-delay:0.49s;"></div></div><span class="pnl-val" style="color:var(--teal);">43,0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Inkoop (% omzet) -->
+                <div class="pnl-group">
+                  <div class="pnl-label"><span>Inkoop inclusief horeca (% omzet)</span><span style="color:var(--amber);font-size:12px;">Buiten inkoopcombinaties</span></div>
+                  <div class="pnl-bars">
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Inkoop 2016" data-tt-body="De inkoop inclusief horeca bedroeg 14,5 procent van de omzet in 2016.">
+                      <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 58%; background:#8E9DAD; transition-delay:0.55s;"></div></div><span class="pnl-val">14,5%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Inkoop 2017" data-tt-body="De inkoop bleef in 2017 hoog op 14,5 procent van de omzet.">
+                      <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 58%; background:var(--amber); transition-delay:0.62s;"></div></div><span class="pnl-val" style="color:var(--amber);">14,5%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Branchebenchmark" data-tt-body="De branchebenchmark voor inkoop bedraagt 4,6 procent van de omzet.">
+                      <span>Branche</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 18.4%; background:var(--teal); transition-delay:0.69s;"></div></div><span class="pnl-val" style="color:var(--teal);">4,6%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Afschrijvingen (% omzet) -->
+                <div class="pnl-group" style="margin-bottom:4px;">
+                  <div class="pnl-label"><span>Afschrijvingen (% omzet)</span><span style="color:var(--amber);font-size:12px;">Onderinvestering</span></div>
+                  <div class="pnl-bars">
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Afschrijvingen 2016" data-tt-body="De afschrijvingen waren in 2016 slechts 3,3 procent van de omzet.">
+                      <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 16.5%; background:#8E9DAD; transition-delay:0.74s;"></div></div><span class="pnl-val">3,3%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Afschrijvingen 2017" data-tt-body="In 2017 waren de afschrijvingen 4,3 procent door vrijwel afgeschreven hallen en apparatuur.">
+                      <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 21.5%; background:var(--amber); transition-delay:0.80s;"></div></div><span class="pnl-val" style="color:var(--amber);">4,3%</span>
+                    </div>
+                    <div class="pnl-bar-row interactive-bar" data-tt-title="Branchebenchmark" data-tt-body="In de branche bedragen de afschrijvingen 14,0 procent van de omzet.">
+                      <span>Branche</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 70%; background:var(--teal); transition-delay:0.86s;"></div></div><span class="pnl-val" style="color:var(--teal);">14,0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="muted-text" style="font-size:12.5px;margin-top:4px;">De hoge loonkosten drukken de marge, terwijl lage afschrijvingen wijzen op uitgestelde vernieuwing.</p>
+            </div>
+
+            <!-- Right: Balance Sheet Ratios & Profitability -->
+            <div class="chart-panel fin-panel reveal d2">
+              <div>
+                <div class="fin-panel-header">
+                  <h3 class="card-heading" style="font-size:19px;">Balansratio's en rentabiliteit</h3>
+                  <div class="legend-row">
+                    <span class="legend-item"><span class="legend-swatch" style="background:#8E9DAD;"></span>2016</span>
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--volt);"></span>2017</span>
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--teal);"></span>Norm</span>
+                  </div>
+                </div>
+
+                <div class="ratio-list">
+                  <!-- Current ratio (scale max 2.0 -> norm 1.5 at 75%) -->
+                  <div class="ratio-item">
+                    <div class="ratio-top">
+                      <span>Current ratio (norm 1,5)</span>
+                      <span class="badge badge-amber" style="font-size:11px;padding:2px 8px;">Precies op norm</span>
+                    </div>
+                    <div class="ratio-track-wrap">
+                      <div class="norm-marker" style="left: calc(58px + 8px + (100% - 122px) * 0.75);"><span class="norm-label">1,5</span></div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Current ratio 2016" data-tt-body="In 2016 bedroeg de current ratio 1,71 tegenover een norm van 1,5.">
+                        <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 85.5%; background:#8E9DAD; transition-delay:0.2s;"></div></div><span class="pnl-val">1,71</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Current ratio 2017" data-tt-body="In 2017 daalde de current ratio naar 1,50, precies op de norm van 1,5.">
+                        <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 75%; background:var(--amber); transition-delay:0.3s;"></div></div><span class="pnl-val" style="color:var(--amber);">1,50</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quick ratio (scale max 2.0 -> norm 1.0 at 50%) -->
+                  <div class="ratio-item">
+                    <div class="ratio-top">
+                      <span>Quick ratio (norm 1,0)</span>
+                      <span class="badge badge-volt" style="font-size:11px;padding:2px 8px;">Boven norm</span>
+                    </div>
+                    <div class="ratio-track-wrap">
+                      <div class="norm-marker" style="left: calc(58px + 8px + (100% - 122px) * 0.50);"><span class="norm-label">1,0</span></div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Quick ratio 2016" data-tt-body="In 2016 was de quick ratio 1,41 boven de norm van 1,0.">
+                        <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 70.5%; background:#8E9DAD; transition-delay:0.35s;"></div></div><span class="pnl-val">1,41</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Quick ratio 2017" data-tt-body="In 2017 daalde de quick ratio naar 1,12, nog net boven de norm van 1,0.">
+                        <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 56%; background:var(--volt); transition-delay:0.45s;"></div></div><span class="pnl-val" style="color:var(--volt);">1,12</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Solvabiliteit EV / VV (scale max 1.5 -> norm 1.0 at 66.7%) -->
+                  <div class="ratio-item">
+                    <div class="ratio-top">
+                      <span>Solvabiliteit EV / VV (norm 1,0)</span>
+                      <span class="badge badge-red" style="font-size:11px;padding:2px 8px;">Onder norm</span>
+                    </div>
+                    <div class="ratio-track-wrap">
+                      <div class="norm-marker" style="left: calc(58px + 8px + (100% - 122px) * 0.667);"><span class="norm-label">1,0</span></div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Solvabiliteit 2016" data-tt-body="In 2016 lag het eigen vermogen gedeeld door vreemd vermogen op 1,11.">
+                        <span>2016</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 74%; background:#8E9DAD; transition-delay:0.5s;"></div></div><span class="pnl-val">1,11</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="Solvabiliteit 2017" data-tt-body="In 2017 zakte de solvabiliteit naar 0,88 en daarmee onder de norm van 1,0.">
+                        <span>2017</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 58.7%; background:var(--red); transition-delay:0.6s;"></div></div><span class="pnl-val" style="color:var(--red);">0,88</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RTV & REV (scale max 20%) -->
+                  <div class="ratio-item">
+                    <div class="ratio-top">
+                      <span>Rentabiliteit totaal vermogen (RTV) en eigen vermogen (REV)</span>
+                    </div>
+                    <div class="pnl-bars">
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="RTV 2016 → 2017" data-tt-body="De rentabiliteit van het totale vermogen daalde van 9,5 procent naar 2,1 procent.">
+                        <span>RTV</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 10.5%; background:var(--red); transition-delay:0.68s;"></div></div><span class="pnl-val" style="color:var(--red);">2,1%</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="RTV 2016" data-tt-body="Ter vergelijking: in 2016 bedroeg de RTV nog 9,5 procent.">
+                        <span style="opacity:0.75;">RTV '16</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 47.5%; background:#8E9DAD; transition-delay:0.64s;"></div></div><span class="pnl-val">9,5%</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="REV 2016 → 2017" data-tt-body="De rentabiliteit van het eigen vermogen zakte van 18,1 procent naar 4,6 procent.">
+                        <span>REV</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 23%; background:var(--amber); transition-delay:0.78s;"></div></div><span class="pnl-val" style="color:var(--amber);">4,6%</span>
+                      </div>
+                      <div class="pnl-bar-row interactive-bar" data-tt-title="REV 2016" data-tt-body="Ter vergelijking: in 2016 bedroeg de REV nog 18,1 procent.">
+                        <span style="opacity:0.75;">REV '16</span><div class="pnl-track"><div class="pnl-bar bar-fill-h" style="--target-w: 90.5%; background:#8E9DAD; transition-delay:0.74s;"></div></div><span class="pnl-val">18,1%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="muted-text" style="font-size:12.5px;margin-top:4px;">De solvabiliteit zakt onder 1,0 en de rentabiliteit op het vermogen is in één jaar grotendeels verdampt.</p>
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d6">
+          <strong>Conclusie:</strong> Te veel loonkosten in de huidige vorm en te weinig investering in vernieuwing en marketing hebben de marge, de solvabiliteit en de liquiditeit tegelijk onder druk gezet.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Aaron Sealey</span>
+          <span class="slide-counter">Slide 6 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 7: VRAAG 4 — SWOT EN CONFRONTATIE ================= -->
+      <section class="slide" data-slide="7">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 4 · SWOT-CONFRONTATIE</div>
+          <h2 class="slide-title">VIER STRATEGISCHE ISSUES UIT DE CONFRONTATIEMATRIX</h2>
+        </header>
+        <div class="slide-body">
+          <div class="swot-grid">
+            <!-- Kansveld 1 -->
+            <article class="card card-volt swot-card reveal d1">
+              <div>
+                <div class="swot-head">
+                  <span class="badge badge-volt">Kansveld 1 · Offensief</span>
+                  <span class="muted-text" style="font-size:12.5px;font-weight:600;">Sterkte × Kans</span>
+                </div>
+                <h3 class="swot-title">Trainers, clubcultuur en bereikbaarheid ontmoeten vergrijzing en preventie</h3>
+                <p class="body-text">De hoog gewaardeerde trainers, het warme clubgevoel en de goed bereikbare vestigingen sluiten direct aan bij kapitaalkrachtige ouderen en zorgverzekeraars die gezondheidspreventie vergoeden.</p>
+              </div>
+            </article>
+
+            <!-- Kansveld 2 -->
+            <article class="card card-volt swot-card reveal d2">
+              <div>
+                <div class="swot-head">
+                  <span class="badge badge-volt">Kansveld 2 · Offensief</span>
+                  <span class="muted-text" style="font-size:12.5px;font-weight:600;">Sterkte × Kans</span>
+                </div>
+                <h3 class="swot-title">Multisportaanbod en gezinsactiviteiten ontmoeten de lege middenpositie</h3>
+                <p class="body-text">De unieke combinatie van fitness, tennis, squash, judo, jiujitsu en gezinsactiviteiten stelt Fit4Life in staat om het geprofileerde midden herkenbaar te bezetten.</p>
+              </div>
+            </article>
+
+            <!-- Probleemveld 1 -->
+            <article class="card card-red swot-card reveal d3">
+              <div>
+                <div class="swot-head">
+                  <span class="badge badge-red">Probleemveld 1 · Defensief</span>
+                  <span class="muted-text" style="font-size:12.5px;font-weight:600;">Zwakte × Bedreiging</span>
+                </div>
+                <h3 class="swot-title">Zware kostenstructuur en sleetse panden ontmoeten budget- en premiumclubs</h3>
+                <p class="body-text">Met loonkosten van 80,4 procent van de brutowinst en afgeschreven hallen kan Fit4Life noch de prijsstrijd van budgetketens noch de belevingsstrijd van premiumclubs winnen.</p>
+              </div>
+            </article>
+
+            <!-- Probleemveld 2 -->
+            <article class="card card-red swot-card reveal d4">
+              <div>
+                <div class="swot-head">
+                  <span class="badge badge-red">Probleemveld 2 · Herstel</span>
+                  <span class="muted-text" style="font-size:12.5px;font-weight:600;">Zwakte × Kans</span>
+                </div>
+                <h3 class="swot-title">Ontbreken van CRM, plannen en digitale kanalen blokkeert de marktgroei</h3>
+                <p class="body-text">Zonder ledengegevens, een ondernemers- en marketingplan en moderne online kanalen kan Fit4Life de groeiende vraag niet bereiken en leden niet gericht vasthouden.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d5">
+          <strong>Conclusie:</strong> Het centrale probleem is dat Fit4Life geen gekozen positie heeft en geen bedrijfsmodel dat daarbij past, met verlies als gevolg bij ongewijzigd beleid.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Amarins de Witte</span>
+          <span class="slide-counter">Slide 7 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 8: VRAAG 5 — SAF BEOORDELING ================= -->
+      <section class="slide" data-slide="8">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 5 · SAF-BEOORDELING</div>
+          <h2 class="slide-title">DE DRIE CASUSOPTIES GETOETST MET JOHNSON &amp; SCHOLES</h2>
+        </header>
+        <div class="slide-body">
+          <div class="three-col">
+            <!-- 0-optie Peter -->
+            <article class="card card-red saf-card reveal d1">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading">0-optie van Peter</h3>
+                  <span class="badge badge-red">Verwerpen</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="0-optie · Suitability: Laag" data-tt-body="De huidige koers lost het centrale positieprobleem niet op en verliest elk jaar terrein.">
+                    <div class="score-row-label"><span>Suitability</span><span style="color:var(--red);">Laag</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 22%; background: var(--red); transition-delay: 0.18s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="0-optie · Feasibility: Hoog (schijn)" data-tt-body="Lijkt op korte termijn haalbaar, maar renovatie van vijf sleetse panden blijft onvermijdelijk.">
+                    <div class="score-row-label"><span>Feasibility</span><span style="color:var(--amber);">Hoog op korte termijn</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 70%; background: var(--amber); transition-delay: 0.28s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="0-optie · Acceptability: Laag" data-tt-body="Levert in het expected case verlies op en is daardoor onaanvaardbaar voor de eigenaren.">
+                    <div class="score-row-label"><span>Acceptability</span><span style="color:var(--red);">Laag</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 24%; background: var(--red); transition-delay: 0.38s;"></div></div>
+                  </div>
+                </div>
+                <p class="body-text">De 0-optie van Peter houdt de huidige koers aan en wijzigt nauwelijks iets aan het bedrijfsmodel. Zij scoort laag op suitability en acceptability omdat leden blijven vertrekken en verlies dreigt.</p>
+              </div>
+            </article>
+
+            <!-- Budgetoptie Kim -->
+            <article class="card card-red saf-card reveal d2">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading">Budgetoptie van Kim</h3>
+                  <span class="badge badge-red">Verwerpen</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="Budgetoptie · Suitability: Laag" data-tt-body="Kiest de positie waarin Fit4Life structureel het zwakst is en geeft de oudere groeidoelgroep prijs.">
+                    <div class="score-row-label"><span>Suitability</span><span style="color:var(--red);">Laag</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 20%; background: var(--red); transition-delay: 0.28s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Budgetoptie · Feasibility: Laag" data-tt-body="Schaalvoordelen en automatisering ontbreken tegenover 88 vestigingen van First Fitness.">
+                    <div class="score-row-label"><span>Feasibility</span><span style="color:var(--red);">Laag</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 22%; background: var(--red); transition-delay: 0.38s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Budgetoptie · Acceptability: Laag" data-tt-body="Kost banen, breekt de begeleidingscultuur af en stoot ouderen en gezinnen af.">
+                    <div class="score-row-label"><span>Acceptability</span><span style="color:var(--red);">Laag</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 20%; background: var(--red); transition-delay: 0.48s;"></div></div>
+                  </div>
+                </div>
+                <p class="body-text">De budgetoptie van Kim kiest voor lage prijzen en maximale efficiëntie met minder personeel. Zij scoort laag op alle drie de criteria omdat zij onwinbaar is tegenover 88 vestigingen van First Fitness.</p>
+              </div>
+            </article>
+
+            <!-- Health- en wellnessoptie Mike (VOLT) -->
+            <article class="card card-volt saf-card reveal d3">
+              <div>
+                <div class="tw-head">
+                  <h3 class="card-heading" style="color:var(--volt);">Health &amp; Wellness (Mike)</h3>
+                  <span class="badge badge-volt">Gekozen optie</span>
+                </div>
+                <div class="tw-bars">
+                  <div class="interactive-bar" data-tt-title="Health-optie · Suitability: Hoog" data-tt-body="Bezet de lege middenpositie, benut vergrijzing en bouwt voort op customer intimacy.">
+                    <div class="score-row-label"><span>Suitability</span><span style="color:var(--volt);">Hoog</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 92%; background: var(--volt); transition-delay: 0.38s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Health-optie · Feasibility: Middel" data-tt-body="Een verbouwing van drie miljoen euro is alleen haalbaar bij gefaseerde uitvoering per vestiging.">
+                    <div class="score-row-label"><span>Feasibility</span><span style="color:var(--amber);">Middel</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 56%; background: var(--amber); transition-delay: 0.48s;"></div></div>
+                  </div>
+                  <div class="interactive-bar" data-tt-title="Health-optie · Acceptability: Hoog" data-tt-body="Bouwt voort op wat leden en medewerkers waarderen, mits familiedraagvlak met cijfers wordt gewonnen.">
+                    <div class="score-row-label"><span>Acceptability</span><span style="color:var(--volt);">Hoog</span></div>
+                    <div class="score-track"><div class="score-bar bar-fill-h" style="--target-w: 88%; background: var(--volt); transition-delay: 0.58s;"></div></div>
+                  </div>
+                </div>
+                <p class="body-text">De health- en wellnessoptie van Mike richt zich op ouderen, leefstijl en een verbouwing van drie miljoen euro. Zij scoort hoog op suitability en acceptability en middel op feasibility door de investeringsomvang.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d5">
+          <strong>Conclusie:</strong> Alleen de health- en wellnessoptie slaagt op suitability, feasibility en acceptability tegelijk, mits zij gefaseerd wordt uitgevoerd.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Chike Eze</span>
+          <span class="slide-counter">Slide 8 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 9: VRAAG 5 — SCENARIO'S 2018 ================= -->
+      <section class="slide" data-slide="9">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 5 · SCENARIO'S 2018</div>
+          <h2 class="slide-title">FINANCIËLE SCENARIO'S VOOR 2018 EN ONZE GEFASEERDE KEUZE</h2>
+        </header>
+        <div class="slide-body">
+          <div class="scen-grid">
+            <!-- Best case -->
+            <article class="card card-volt scen-card reveal d1">
+              <div>
+                <div class="tw-head" style="margin-bottom:6px;">
+                  <h3 class="card-heading" style="color:var(--volt);">Best Case</h3>
+                  <span class="badge badge-volt">Snelle start health</span>
+                </div>
+                <div class="scen-metrics">
+                  <div class="metric-pill"><div class="metric-k">Leden</div><div class="metric-v">15.810</div></div>
+                  <div class="metric-pill"><div class="metric-k">Omzet</div><div class="metric-v">€ 5.012.280</div></div>
+                </div>
+                <div class="zero-chart">
+                  <div class="zero-axis"></div>
+                  <span class="zero-tag">€ 0</span>
+                  <div class="res-bar-col interactive-bar" data-tt-title="Best Case Resultaat" data-tt-body="Ongeveer +€ 374.000 winst door snelle start van de health- en wellnessoptie.">
+                    <div class="res-bar-pos bar-fill-v" style="--target-h: 34px; transition-delay: 0.25s;"></div>
+                  </div>
+                  <span class="res-bar-label" style="color:var(--volt); top: 14px;">+€ 374.000</span>
+                </div>
+                <p class="body-text" style="font-size:13.5px;">Een snelle start van de health-optie houdt ouderen en gezinnen vast en herstelt het positieve bedrijfsresultaat.</p>
+              </div>
+            </article>
+
+            <!-- Expected case -->
+            <article class="card card-red scen-card reveal d2">
+              <div>
+                <div class="tw-head" style="margin-bottom:6px;">
+                  <h3 class="card-heading">Expected Case</h3>
+                  <span class="badge badge-red">0-optie</span>
+                </div>
+                <div class="scen-metrics">
+                  <div class="metric-pill"><div class="metric-k">Leden</div><div class="metric-v">13.950</div></div>
+                  <div class="metric-pill"><div class="metric-k">Omzet</div><div class="metric-v">€ 4.295.025</div></div>
+                </div>
+                <div class="zero-chart">
+                  <div class="zero-axis"></div>
+                  <span class="zero-tag">€ 0</span>
+                  <div class="res-bar-col interactive-bar" data-tt-title="Expected Case Resultaat" data-tt-body="Ongeveer −€ 315.000 verlies bij voortzetting van de huidige koers (0-optie).">
+                    <div class="res-bar-neg bar-fill-v" style="--target-h: 28px; background: var(--amber); transition-delay: 0.38s;"></div>
+                  </div>
+                  <span class="res-bar-label" style="color:var(--amber); bottom: 14px;">−€ 315.000</span>
+                </div>
+                <p class="body-text" style="font-size:13.5px;">Bij ongewijzigd beleid daalt het ledenaantal verder en draait Fit4Life een verlies van ongeveer 315.000 euro.</p>
+              </div>
+            </article>
+
+            <!-- Worst case -->
+            <article class="card card-red scen-card reveal d3">
+              <div>
+                <div class="tw-head" style="margin-bottom:6px;">
+                  <h3 class="card-heading">Worst Case</h3>
+                  <span class="badge badge-red">Versnelde daling</span>
+                </div>
+                <div class="scen-metrics">
+                  <div class="metric-pill"><div class="metric-k">Leden</div><div class="metric-v">13.020</div></div>
+                  <div class="metric-pill"><div class="metric-k">Omzet</div><div class="metric-v">€ 3.969.000</div></div>
+                </div>
+                <div class="zero-chart">
+                  <div class="zero-axis"></div>
+                  <span class="zero-tag">€ 0</span>
+                  <div class="res-bar-col interactive-bar" data-tt-title="Worst Case Resultaat" data-tt-body="Ongeveer −€ 652.000 verlies als de daling van 2017 doorzet; niet draagbaar voor de balans.">
+                    <div class="res-bar-neg bar-fill-v" style="--target-h: 52px; background: var(--red); transition-delay: 0.52s;"></div>
+                  </div>
+                  <span class="res-bar-label" style="color:var(--red); bottom: 14px;">−€ 652.000</span>
+                </div>
+                <p class="body-text" style="font-size:13.5px;">Als de sterke krimp van 2017 doorzet, ontstaat een verlies van ongeveer 652.000 euro dat de balans niet kan dragen.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="card card-volt answer-block reveal d4">
+            <span class="badge badge-volt" style="flex-shrink:0; font-size:13.5px; padding:6px 14px;">Onze keuze &amp; doel 2019</span>
+            <p class="body-text" style="font-size:14.2px;">Wij voeren de health- en wellnessoptie gefaseerd uit door eerst de digitale basis met CRM en online kanalen op orde te brengen en daarna per vestiging te verbouwen, met als doelstelling voor 2019 17.000 leden en een marge van 10,5 procent op het brancheniveau.</p>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d5">
+          <strong>Conclusie:</strong> Zonder ingrijpen is verlies in 2018 de meest waarschijnlijke uitkomst en de health-optie keert dat om.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Chike Eze</span>
+          <span class="slide-counter">Slide 9 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 10: VRAAG 6 — COLLANGE ================= -->
+      <section class="slide" data-slide="10">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">VRAAG 6 · COLLANGE</div>
+          <h2 class="slide-title">REBRANDING VAN FIT FOR FREE NAAR SPORTCITY BEOORDEELD</h2>
+        </header>
+        <div class="slide-body">
+          <div class="collange-grid">
+            <!-- Left: Danger -->
+            <article class="card card-red reveal d1" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;">
+              <div>
+                <div class="tw-head" style="margin-bottom:10px;">
+                  <h3 class="card-heading" style="color:var(--red);">Het gevaar van rebranding</h3>
+                  <span class="badge badge-red">Risico</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <p class="body-text">Leden herkennen hun sportschool na de naamsverandering niet meer als dezelfde dienst en denken dat de prijs of kwaliteit is veranderd.</p>
+                  <p class="body-text">In een fitnessmarkt met lage overstapkosten en een hoog ledenverloop leidt die onzekerheid snel tot opzeggingen bij concurrenten.</p>
+                  <p class="body-text">De oude naam Fit For Free suggereert bovendien gratis fitness, waardoor de naam SportCity door budgetleden als een prijsverhoging kan worden gelezen.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right: 5 conditions -->
+            <article class="card card-volt reveal d2" style="padding:18px 20px;">
+              <div class="tw-head" style="margin-bottom:6px;">
+                <h3 class="card-heading" style="color:var(--volt);">Vijf condities voor beperkt risico</h3>
+                <span class="badge badge-volt">Collange</span>
+              </div>
+              <div class="check-list">
+                <div class="check-item reveal d2">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(255,208,38,0.18)" stroke="#FFD026" stroke-width="1.6"/><path d="M6 10.3L8.7 13L14.2 7.5" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>De nieuwe naam SportCity bestond al in dezelfde categorie onder dezelfde eigenaar.</span>
+                </div>
+                <div class="check-item reveal d3">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(255,208,38,0.18)" stroke="#FFD026" stroke-width="1.6"/><path d="M6 10.3L8.7 13L14.2 7.5" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>De naam past bij sport in de stad en doet geen onhoudbare gratis-belofte.</span>
+                </div>
+                <div class="check-item reveal d4">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(255,208,38,0.18)" stroke="#FFD026" stroke-width="1.6"/><path d="M6 10.3L8.7 13L14.2 7.5" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Het imago van SportCity is aantrekkelijker en geeft meer ruimte voor prijs en aanbod.</span>
+                </div>
+                <div class="check-item reveal d5">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(255,208,38,0.18)" stroke="#FFD026" stroke-width="1.6"/><path d="M6 10.3L8.7 13L14.2 7.5" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>De gehechtheid aan de oude naam is matig omdat budgetleden op prijs en locatie kiezen, terwijl plek en trainers gelijk blijven.</span>
+                </div>
+                <div class="check-item reveal d6">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(255,208,38,0.18)" stroke="#FFD026" stroke-width="1.6"/><path d="M6 10.3L8.7 13L14.2 7.5" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>De overgang verloopt geleidelijk doordat beide namen tijdelijk samen worden gevoerd.</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="card one-brand-strip reveal d5">
+            <span class="badge badge-teal" style="flex-shrink:0;">Voordeel één merk</span>
+            <p class="body-text" style="font-size:14px;">Eén merknaam levert één communicatiebudget, één herkenbaar netwerk en het einde van onderlinge concurrentie tussen vestigingen op.</p>
+          </div>
+        </div>
+        <div class="conclusion-bar reveal d6">
+          <strong>Conclusie:</strong> Een naam volgt strategie en aanbod, en wie eerst de positie herstelt en daarna pas de naam aanpast, loopt het minste risico.
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Amarins de Witte</span>
+          <span class="slide-counter">Slide 10 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 11: AFSLUITING ================= -->
+      <section class="slide" data-slide="11">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">AFSLUITING</div>
+          <h2 class="slide-title">ONZE CONCLUSIE IN ÉÉN ZIN</h2>
+        </header>
+        <div class="slide-body">
+          <div class="card card-volt closing-hero reveal d1">
+            <p class="closing-quote">
+              “Fit4Life verliest in een groeiende markt omdat het geen positie heeft gekozen, en <span class="hl">herstel begint met de gefaseerde health- en wellnessoptie</span> die voortbouwt op de customer intimacy waarin de keten al uitblinkt.”
+            </p>
+          </div>
+
+          <div class="thread-grid">
+            <article class="card thread-card reveal d2">
+              <div class="thread-num">01 · Drempels herstellen</div>
+              <p class="body-text">Fit4Life herstelt de drempels op uitstraling en processen onder de eigen sterkte van persoonlijke begeleiding.</p>
+            </article>
+
+            <article class="card thread-card reveal d3">
+              <div class="thread-num">02 · Loonkosten verlagen</div>
+              <p class="body-text">De loonkostenratio daalt structureel door digitalisering van inschrijving, betaling en ledenadministratie.</p>
+            </article>
+
+            <article class="card thread-card reveal d4">
+              <div class="thread-num">03 · Groei in daluren</div>
+              <p class="body-text">De keten haalt duurzame groei bij ouderen en gezinnen die met gerichte programma's de daluren vullen.</p>
+            </article>
+          </div>
+
+          <div class="thanks-banner reveal d5">
+            Bedankt voor uw aandacht — wij beantwoorden graag uw vragen.
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 11 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ================= SLIDE 12: BRONNEN ================= -->
+      <section class="slide" data-slide="12">
+        <div class="speed-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <header class="slide-header">
+          <div class="kicker">LITERATUUR EN CASUSMATERIAAL</div>
+          <h2 class="slide-title">BRONNEN</h2>
+        </header>
+        <div class="slide-body">
+          <div class="sources-list">
+            <div class="source-item reveal d1">
+              Alsem, K. J. (2026). <em>Strategische Marketingplanning: Een stapsgewijze aanpak</em> (10e druk). Noordhoff.
+            </div>
+            <div class="source-item reveal d2">
+              Treacy, M., &amp; Wiersema, F. (1995). <em>The Discipline of Market Leaders</em>. Addison-Wesley.
+            </div>
+            <div class="source-item reveal d3">
+              Johnson, G., Scholes, K., &amp; Whittington, R. (2008). <em>Exploring Corporate Strategy</em> (8e druk). Financial Times Prentice Hall.
+            </div>
+            <div class="source-item reveal d4">
+              Collange, V. (2015). Consumer reaction to service rebranding. <em>Journal of Retailing and Consumer Services</em>, 22, 178–186.
+            </div>
+            <div class="source-item reveal d5">
+              Casus Fit4Life, CE9 Blok 2 week 5 (Hogeschool van Amsterdam): casustekst met de bijlagen over ledenaantallen, concurrentiebenchmark, winst- en verliesrekening, balans en branchekengetallen.
+            </div>
+          </div>
+
+          <div class="card source-note reveal d6">
+            De volledige bronnenlijst met alle aanvullende verwijzingen staat in de schriftelijke uitwerking van deze groepsopdracht.
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span class="presenter-tag"><span class="presenter-dot"></span>Charlotte van den Kerkhoff</span>
+          <span class="slide-counter">Slide 12 / 12</span>
+        </footer>
+      </section>
+
+      <!-- Subtle center-bottom navigation buttons -->
+      <div class="nav-controls" id="navControls">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Vorige slide">← Vorige</button>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="Volgende slide">Volgende →</button>
+      </div>
+
+      <!-- Thin full-width volt line at the bottom of every slide -->
+      <div class="bottom-volt-line" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      const progressFill = document.getElementById('progressFill');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const tooltip = document.getElementById('tooltip');
+
+      let currentIndex = 0;
+
+      function scaleStage() {
+        const vp = document.getElementById('viewport');
+        const vw = vp ? vp.clientWidth : window.innerWidth;
+        const vh = vp ? vp.clientHeight : window.innerHeight;
+        const scale = Math.min(vw / 1280, vh / 720);
+        stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+      }
+
+      function showSlide(index) {
+        const target = Math.max(0, Math.min(totalSlides - 1, index));
+        if (target === currentIndex && slides[target].classList.contains('active')) {
+          return;
+        }
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === target);
+        });
+        currentIndex = target;
+        const pct = ((currentIndex + 1) / totalSlides) * 100;
+        progressFill.style.width = pct + '%';
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1;
+        hideTooltip();
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) showSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) showSlide(currentIndex - 1);
+      }
+
+      /* Keyboard navigation */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          showSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          showSlide(totalSlides - 1);
+        }
+      });
+
+      /* Button navigation */
+      prevBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        prevSlide();
+      });
+
+      nextBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        nextSlide();
+      });
+
+      /* Click on stage to navigate (left 25% goes back, right 75% goes forward) */
+      stage.addEventListener('click', function (e) {
+        if (e.target.closest('button, .interactive-bar, .sg-node')) return;
+        const rect = stage.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        if (relX < 0.25) {
+          prevSlide();
+        } else {
+          nextSlide();
+        }
+      });
+
+      /* Interactive tooltips for chart bars and SVG positioning nodes */
+      function showTooltip(el, clientX, clientY) {
+        const title = el.getAttribute('data-tt-title');
+        const body = el.getAttribute('data-tt-body');
+        if (!title && !body) return;
+
+        tooltip.innerHTML = (title ? '<div class="tt-title">' + title + '</div>' : '') + (body ? '<div>' + body + '</div>' : '');
+        const rect = stage.getBoundingClientRect();
+        const scale = rect.width / 1280;
+        let x = (clientX - rect.left) / scale + 14;
+        let y = (clientY - rect.top) / scale - 18;
+
+        if (x + 265 > 1264) x = x - 285;
+        if (y + 90 > 690) y = 690 - 95;
+        if (y < 14) y = 14;
+
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+        tooltip.classList.add('visible');
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+      }
+
+      document.querySelectorAll('[data-tt-title]').forEach(function (el) {
+        el.addEventListener('mouseenter', function (e) {
+          showTooltip(el, e.clientX, e.clientY);
+        });
+        el.addEventListener('mousemove', function (e) {
+          showTooltip(el, e.clientX, e.clientY);
+        });
+        el.addEventListener('mouseleave', hideTooltip);
+      });
+
+      /* Initialize */
+      window.addEventListener('resize', scaleStage);
+      window.addEventListener('load', scaleStage);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(scaleStage);
+        ro.observe(document.getElementById('viewport'));
+      }
+      scaleStage();
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
